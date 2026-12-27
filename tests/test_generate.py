@@ -12,7 +12,9 @@ spec.loader.exec_module(generate)
 
 
 def files(root: Path) -> dict[str, Path]:
-    return {str(p.relative_to(root)): p for p in sorted((root / "data").rglob("*")) + sorted((root / "selection" / "input").rglob("*")) if p.is_file() and p.suffix != ".py"}
+    """The data files, leaving out the generator itself and Python's bytecode cache."""
+    paths = sorted((root / "data").rglob("*")) + sorted((root / "selection" / "input").rglob("*"))
+    return {str(p.relative_to(root)): p for p in paths if p.is_file() and p.suffix not in (".py", ".pyc") and "__pycache__" not in p.parts}
 
 
 def test_two_runs_give_the_same_bytes(tmp_path):
