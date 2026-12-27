@@ -145,3 +145,7 @@ eval/                 the answer key and the scorer, which the agents may not re
 output/               the example run
 tests/                pytest
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
