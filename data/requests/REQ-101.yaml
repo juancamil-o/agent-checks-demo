@@ -1,0 +1,9 @@
+# What we asked the agency for, as written in the request letter REQ-101.
+request: REQ-101
+agency: residents-registry
+sent_file: residents_registry.csv
+records_sent: 400
+requested_fields:
+  - resident_status
+sent_on: 2026-09-30
+due: 2026-10-07

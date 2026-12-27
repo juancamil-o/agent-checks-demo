@@ -1,0 +1,103 @@
+{
+  "files": [
+    {
+      "name": "SBR_matches.xlsx",
+      "sha256": "5d840ecd03bcfe419f8e4c341b6ec597e7610075b2dc1f890c66e251b836e6de",
+      "hash": "OK",
+      "bytes": 65859
+    }
+  ],
+  "rows": 236,
+  "people": 236,
+  "sent": 400,
+  "columns": [
+    "doc_type",
+    "doc_number",
+    "income_group",
+    "household_size",
+    "benefit_status"
+  ],
+  "variable": {
+    "column": "income_group",
+    "values": 4,
+    "top": [
+      {
+        "value": "2",
+        "rows": 77,
+        "share": "32.6%"
+      },
+      {
+        "value": "3",
+        "rows": 64,
+        "share": "27.1%"
+      },
+      {
+        "value": "1",
+        "rows": 59,
+        "share": "25.0%"
+      },
+      {
+        "value": "4",
+        "rows": 36,
+        "share": "15.3%"
+      }
+    ]
+  },
+  "kind": "reply",
+  "title": "REQ-103 · Social Benefits Registry",
+  "what": "the Social Benefits Registry's reply to request REQ-103",
+  "request": "REQ-103",
+  "agency": "Social Benefits Registry",
+  "profile": "matches_only",
+  "sent_file": "generic.csv",
+  "letter": "letter.md",
+  "run": {
+    "at": "2026-12-26 22:13 UTC-05:00",
+    "version": "1.0",
+    "fingerprint": "273369d646494bd5"
+  },
+  "findings": [
+    {
+      "id": "",
+      "key": "hash:ok",
+      "check": "1 · Hash",
+      "level": "OK",
+      "text": "1 of 1 data files match the agency's manifest."
+    },
+    {
+      "id": "",
+      "key": "count:matches",
+      "check": "2 · Records returned",
+      "level": "INFO",
+      "text": "236 of the 400 people we sent are on the agency's record (59.0%)."
+    },
+    {
+      "id": "",
+      "key": "ids:ok",
+      "check": "3 · IDs we sent",
+      "level": "OK",
+      "text": "Every ID in the reply is one we sent."
+    },
+    {
+      "id": "",
+      "key": "variable:frequency",
+      "check": "4 · Variable",
+      "level": "INFO",
+      "text": "income_group has 4 distinct values; the most common is 2 (32.6% of rows)."
+    },
+    {
+      "id": "XC-103-01",
+      "key": "fields:missing",
+      "check": "Requested fields",
+      "level": "ALERT",
+      "text": "2 of the 5 fields we asked for did not arrive: registered_since, district_code."
+    },
+    {
+      "id": "XC-103-02",
+      "key": "empty:household_size",
+      "check": "Empty columns",
+      "level": "REVIEW",
+      "text": "The column household_size is empty in every row."
+    }
+  ]
+}

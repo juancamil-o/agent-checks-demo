@@ -1,0 +1,12 @@
+﻿id,effect,status,decision,answers
+OBS-01,Changes who gets a seat,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-02,Changes who gets a seat,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-03,Changes who gets a seat,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-04,Changes who gets a seat,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-05,Changes who gets a seat,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-06,Changes who gets a seat,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-07,Changes who gets a seat,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-08,No effect on the list,Conflict,,reviewer-a: Finding | reviewer-b: Not a finding
+OBS-09,Missing information,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding
+OBS-10,Missing information,Decided,Not a finding,reviewer-a: Not a finding | reviewer-b: Not a finding
+OBS-11,Clarity,Decided,Finding,reviewer-a: Finding | reviewer-b: Finding

@@ -1,0 +1,52 @@
+# Answer key for agent 1. Every problem that data/generate.py plants in the
+# made-up replies and in the files we sent. tests/test_cross_checks.py requires
+# the script to find exactly these, with these IDs, and nothing to decide in the
+# Migration Office's reply, which is planted clean.
+planted:
+  - id: XC-101-01
+    check: REQ-101-residents-registry
+    level: ALERT
+    key: count:missing
+    people: 2
+    what: Two people we sent are missing from the reply, though the letter says all 400 came back.
+  - id: XC-101-02
+    check: REQ-101-residents-registry
+    level: REVIEW
+    key: duplicates
+    people: 1
+    what: One person appears twice.
+  - id: XC-102-01
+    check: REQ-102-testing-board
+    level: ALERT
+    key: hash:NTB_results.xlsx
+    what: The file was saved again after the agency made its manifest. Same values, other bytes.
+  - id: XC-102-02
+    check: REQ-102-testing-board
+    level: ALERT
+    key: flag:empty
+    people: 4
+    what: Four rows have no match flag.
+  - id: XC-102-03
+    check: REQ-102-testing-board
+    level: REVIEW
+    key: identity:birth_date
+    people: 3
+    what: Three birth dates have day and month swapped in the agency's record.
+  - id: XC-103-01
+    check: REQ-103-social-benefits
+    level: ALERT
+    key: fields:missing
+    what: registered_since and district_code did not arrive, though the letter promises them.
+  - id: XC-103-02
+    check: REQ-103-social-benefits
+    level: REVIEW
+    key: empty:household_size
+    what: household_size came back empty in every row.
+  - id: XC-SENT-01
+    check: sent-files
+    level: ALERT
+    key: sent:testing_board.csv:ids
+    people: 2
+    what: Two digits swapped in one ID of a file we sent. That applicant gets no test score and does not qualify.
+clean:
+  - REQ-104-migration-office

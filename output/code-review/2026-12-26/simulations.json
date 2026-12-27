@@ -1,0 +1,291 @@
+[
+  {
+    "id": "SIM-00",
+    "title": "Replica with the code's reading",
+    "readings": {
+      "max_age": 29,
+      "resident_statuses": [
+        "resident",
+        "pending"
+      ],
+      "exclude_ids": "2 applicant IDs written in the code",
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 15,
+        "4": 0
+      },
+      "tie_break": [
+        "draw"
+      ],
+      "seed": 20813,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 12,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 0,
+      "qualify_lost": 0,
+      "seat_gained": 0,
+      "seat_lost": 0,
+      "rank_changed": 0,
+      "max_draw_difference": 4.996003610813204e-16
+    }
+  },
+  {
+    "id": "SIM-01",
+    "title": "ELI-01 as written",
+    "readings": {
+      "max_age": 28,
+      "resident_statuses": [
+        "resident",
+        "pending"
+      ],
+      "exclude_ids": "2 applicant IDs written in the code",
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 15,
+        "4": 0
+      },
+      "tie_break": [
+        "draw"
+      ],
+      "seed": 20813,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 12,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 0,
+      "qualify_lost": 7,
+      "seat_gained": 3,
+      "seat_lost": 3,
+      "rank_changed": 305,
+      "max_draw_difference": 0.9282422000542283
+    }
+  },
+  {
+    "id": "SIM-02",
+    "title": "ELI-02 as written",
+    "readings": {
+      "max_age": 29,
+      "resident_statuses": [
+        "resident"
+      ],
+      "exclude_ids": "2 applicant IDs written in the code",
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 15,
+        "4": 0
+      },
+      "tie_break": [
+        "draw"
+      ],
+      "seed": 20813,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 12,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 0,
+      "qualify_lost": 13,
+      "seat_gained": 3,
+      "seat_lost": 3,
+      "rank_changed": 310,
+      "max_draw_difference": 0.9462960679084063
+    }
+  },
+  {
+    "id": "SIM-03",
+    "title": "ELI-05 as written",
+    "readings": {
+      "max_age": 29,
+      "resident_statuses": [
+        "resident",
+        "pending"
+      ],
+      "exclude_ids": [],
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 15,
+        "4": 0
+      },
+      "tie_break": [
+        "draw"
+      ],
+      "seed": 20813,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 12,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 2,
+      "qualify_lost": 0,
+      "seat_gained": 2,
+      "seat_lost": 2,
+      "rank_changed": 286,
+      "max_draw_difference": 0.9557095416821538
+    }
+  },
+  {
+    "id": "SIM-04",
+    "title": "SCO-02 as written",
+    "readings": {
+      "max_age": 29,
+      "resident_statuses": [
+        "resident",
+        "pending"
+      ],
+      "exclude_ids": "2 applicant IDs written in the code",
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 10,
+        "4": 0
+      },
+      "tie_break": [
+        "draw"
+      ],
+      "seed": 20813,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 12,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 0,
+      "qualify_lost": 0,
+      "seat_gained": 5,
+      "seat_lost": 5,
+      "rank_changed": 297,
+      "max_draw_difference": 4.996003610813204e-16
+    }
+  },
+  {
+    "id": "SIM-05",
+    "title": "ORD-02 as written",
+    "readings": {
+      "max_age": 29,
+      "resident_statuses": [
+        "resident",
+        "pending"
+      ],
+      "exclude_ids": "2 applicant IDs written in the code",
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 15,
+        "4": 0
+      },
+      "tie_break": [
+        "income_group",
+        "application_time",
+        "draw"
+      ],
+      "seed": 20813,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 12,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 0,
+      "qualify_lost": 0,
+      "seat_gained": 3,
+      "seat_lost": 3,
+      "rank_changed": 260,
+      "max_draw_difference": 4.996003610813204e-16
+    }
+  },
+  {
+    "id": "SIM-06",
+    "title": "ORD-03 as written",
+    "readings": {
+      "max_age": 29,
+      "resident_statuses": [
+        "resident",
+        "pending"
+      ],
+      "exclude_ids": "2 applicant IDs written in the code",
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 15,
+        "4": 0
+      },
+      "tie_break": [
+        "draw"
+      ],
+      "seed": 20260930,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 12,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 0,
+      "qualify_lost": 0,
+      "seat_gained": 1,
+      "seat_lost": 1,
+      "rank_changed": 266,
+      "max_draw_difference": 0.916782004525885
+    }
+  },
+  {
+    "id": "SIM-07",
+    "title": "ASG-01 as written",
+    "readings": {
+      "max_age": 29,
+      "resident_statuses": [
+        "resident",
+        "pending"
+      ],
+      "exclude_ids": "2 applicant IDs written in the code",
+      "income_points": {
+        "1": 30,
+        "2": 20,
+        "3": 15,
+        "4": 0
+      },
+      "tie_break": [
+        "draw"
+      ],
+      "seed": 20813,
+      "seats": {
+        "nursing": 15,
+        "software": 20,
+        "accounting": 10,
+        "civil": 15
+      }
+    },
+    "changes": {
+      "qualify_gained": 0,
+      "qualify_lost": 0,
+      "seat_gained": 0,
+      "seat_lost": 2,
+      "rank_changed": 0,
+      "max_draw_difference": 4.996003610813204e-16
+    }
+  }
+]

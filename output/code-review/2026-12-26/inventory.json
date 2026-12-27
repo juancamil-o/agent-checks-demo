@@ -1,0 +1,145 @@
+{
+  "code_dir": "selection",
+  "version": "74303a76",
+  "scripts": [
+    {
+      "script": "01_eligibility.R",
+      "lines": 47,
+      "sha256": "8eaa59e97f89",
+      "reads": [
+        {
+          "file": "input/applicants.csv",
+          "exists": true,
+          "sha256": "9b2226e6f977"
+        },
+        {
+          "file": "input/residents.csv",
+          "exists": true,
+          "sha256": "e5a80d0fe6f5"
+        },
+        {
+          "file": "input/tests.csv",
+          "exists": true,
+          "sha256": "0ab521f35dd6"
+        },
+        {
+          "file": "input/migration.csv",
+          "exists": true,
+          "sha256": "b4361c697764"
+        }
+      ],
+      "writes": [
+        {
+          "file": "output/eligibility.csv",
+          "exists": true,
+          "sha256": "67122cb30c2a"
+        }
+      ]
+    },
+    {
+      "script": "02_scoring.R",
+      "lines": 35,
+      "sha256": "57cae3a6df63",
+      "reads": [
+        {
+          "file": "output/eligibility.csv",
+          "exists": true,
+          "sha256": "67122cb30c2a"
+        },
+        {
+          "file": "input/applicants.csv",
+          "exists": true,
+          "sha256": "9b2226e6f977"
+        },
+        {
+          "file": "input/benefits.csv",
+          "exists": true,
+          "sha256": "38be4197e567"
+        }
+      ],
+      "writes": [
+        {
+          "file": "output/scores.csv",
+          "exists": true,
+          "sha256": "db78bfcbcbb8"
+        }
+      ]
+    },
+    {
+      "script": "03_ranking.R",
+      "lines": 21,
+      "sha256": "f6a658639f90",
+      "reads": [
+        {
+          "file": "output/scores.csv",
+          "exists": true,
+          "sha256": "db78bfcbcbb8"
+        },
+        {
+          "file": "input/applicants.csv",
+          "exists": true,
+          "sha256": "9b2226e6f977"
+        }
+      ],
+      "writes": [
+        {
+          "file": "output/ranking.csv",
+          "exists": true,
+          "sha256": "d1bb23289bc9"
+        },
+        {
+          "file": "output/run_info.csv",
+          "exists": true,
+          "sha256": "8d36e3126089"
+        }
+      ]
+    },
+    {
+      "script": "04_assignment.R",
+      "lines": 17,
+      "sha256": "ac1c395820b0",
+      "reads": [
+        {
+          "file": "output/ranking.csv",
+          "exists": true,
+          "sha256": "d1bb23289bc9"
+        }
+      ],
+      "writes": [
+        {
+          "file": "output/assignment.csv",
+          "exists": true,
+          "sha256": "e3c8a8a83b1c"
+        }
+      ]
+    },
+    {
+      "script": "run_all.R",
+      "lines": 6,
+      "sha256": "32ef5894608e",
+      "reads": [
+        {
+          "file": "01_eligibility.R",
+          "exists": true,
+          "sha256": "8eaa59e97f89"
+        },
+        {
+          "file": "02_scoring.R",
+          "exists": true,
+          "sha256": "57cae3a6df63"
+        },
+        {
+          "file": "03_ranking.R",
+          "exists": true,
+          "sha256": "f6a658639f90"
+        },
+        {
+          "file": "04_assignment.R",
+          "exists": true,
+          "sha256": "ac1c395820b0"
+        }
+      ],
+      "writes": []
+    }
+  ]
+}

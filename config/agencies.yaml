@@ -1,0 +1,71 @@
+# How each agency replies, and what to look at in its reply.
+#
+# profile:
+#   all            returns everyone we sent, one row per person
+#   all_multiple   returns everyone we sent, with several rows per person when needed
+#   matches_only   returns only the people it has on record
+# id_column     the agency's column with the ID number
+# variable      the column whose values we count for this agency
+# flag_column   a match flag that every row must carry, with flag_values (match first)
+# echo          reply column -> our column: data the agency sends back as we sent it
+# identity      reply column -> our column: the agency's own record of the same fact
+# fields        requested field (as written in the request) -> reply column
+# header_rows   how many header rows the file has; names come from the last one
+#
+# A person confirms every change to this file. The agent only proposes them.
+applicants_file: data/applicants.csv
+default_sent_file: generic.csv
+
+sent_files:
+  residents_registry.csv: {covers: all}
+  testing_board.csv: {covers: all}
+  generic.csv: {covers: all}
+  migration_office.csv: {covers: foreign}   # foreign IDs and passports only
+
+agencies:
+  residents-registry:
+    name: Residents Registry
+    profile: all
+    id_column: ID_NUMBER
+    variable: STATUS
+    echo: {ID_TYPE: id_type, BIRTH_DATE: birth_date}
+    fields: {resident_status: STATUS}
+
+  testing-board:
+    name: National Testing Board
+    profile: all_multiple
+    id_column: id_number
+    variable: match
+    flag_column: match
+    flag_values: [Y, N]
+    echo: {id_type: id_type}
+    identity: {birth_date: birth_date}
+    fields: {score: score, sitting_date: sitting_date, match: match}
+
+  social-benefits:
+    name: Social Benefits Registry
+    profile: matches_only
+    id_column: doc_number
+    variable: income_group
+    echo: {doc_type: id_type}
+    fields:
+      income_group: income_group
+      household_size: household_size
+      registered_since: registered_since
+      district_code: district_code
+      benefit_status: benefit_status
+
+  migration-office:
+    name: Migration Office
+    profile: all
+    header_rows: 2
+    id_column: ID NUMBER
+    variable: MIGRATION STATUS
+    echo: {ID TYPE: id_type, BIRTH DATE: birth_date}
+    fields: {migration_status: MIGRATION STATUS, valid_until: VALID UNTIL}
+
+# Who receives each reply's email. The agent writes a draft; a person sends it.
+email:
+  to: [data-steward@example.org]
+  cc: [program-lead@example.org]
+  signature: Agent checks demo

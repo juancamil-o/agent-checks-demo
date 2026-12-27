@@ -1,0 +1,14 @@
+# Simulations
+
+Each one runs the replica with a set of readings and compares it with the R output. SIM-00 must show no change: it proves the reading of the code.
+
+| ID | What it simulates | Readings | Qualify + | Qualify − | Seat + | Seat − | Rank changes |
+|---|---|---|---|---|---|---|---|
+| SIM-00 | Replica with the code's reading | max_age = 29; resident_statuses = ["resident", "pending"]; exclude_ids = "2 applicant IDs written in the code"; income_points = {"1": 30, "2": 20, "3": 15, "4": 0}; tie_break = ["draw"]; seed = 20813; seats = {"nursing": 15, "software": 20, "accounting": 12, "civil": 15} | 0 | 0 | 0 | 0 | 0 |
+| SIM-01 | ELI-01 as written | max_age = 28; resident_statuses = ["resident", "pending"]; exclude_ids = "2 applicant IDs written in the code"; income_points = {"1": 30, "2": 20, "3": 15, "4": 0}; tie_break = ["draw"]; seed = 20813; seats = {"nursing": 15, "software": 20, "accounting": 12, "civil": 15} | 0 | 7 | 3 | 3 | 305 |
+| SIM-02 | ELI-02 as written | max_age = 29; resident_statuses = ["resident"]; exclude_ids = "2 applicant IDs written in the code"; income_points = {"1": 30, "2": 20, "3": 15, "4": 0}; tie_break = ["draw"]; seed = 20813; seats = {"nursing": 15, "software": 20, "accounting": 12, "civil": 15} | 0 | 13 | 3 | 3 | 310 |
+| SIM-03 | ELI-05 as written | max_age = 29; resident_statuses = ["resident", "pending"]; exclude_ids = []; income_points = {"1": 30, "2": 20, "3": 15, "4": 0}; tie_break = ["draw"]; seed = 20813; seats = {"nursing": 15, "software": 20, "accounting": 12, "civil": 15} | 2 | 0 | 2 | 2 | 286 |
+| SIM-04 | SCO-02 as written | max_age = 29; resident_statuses = ["resident", "pending"]; exclude_ids = "2 applicant IDs written in the code"; income_points = {"1": 30, "2": 20, "3": 10, "4": 0}; tie_break = ["draw"]; seed = 20813; seats = {"nursing": 15, "software": 20, "accounting": 12, "civil": 15} | 0 | 0 | 5 | 5 | 297 |
+| SIM-05 | ORD-02 as written | max_age = 29; resident_statuses = ["resident", "pending"]; exclude_ids = "2 applicant IDs written in the code"; income_points = {"1": 30, "2": 20, "3": 15, "4": 0}; tie_break = ["income_group", "application_time", "draw"]; seed = 20813; seats = {"nursing": 15, "software": 20, "accounting": 12, "civil": 15} | 0 | 0 | 3 | 3 | 260 |
+| SIM-06 | ORD-03 as written | max_age = 29; resident_statuses = ["resident", "pending"]; exclude_ids = "2 applicant IDs written in the code"; income_points = {"1": 30, "2": 20, "3": 15, "4": 0}; tie_break = ["draw"]; seed = 20260930; seats = {"nursing": 15, "software": 20, "accounting": 12, "civil": 15} | 0 | 0 | 1 | 1 | 266 |
+| SIM-07 | ASG-01 as written | max_age = 29; resident_statuses = ["resident", "pending"]; exclude_ids = "2 applicant IDs written in the code"; income_points = {"1": 30, "2": 20, "3": 15, "4": 0}; tie_break = ["draw"]; seed = 20813; seats = {"nursing": 15, "software": 20, "accounting": 10, "civil": 15} | 0 | 0 | 0 | 2 | 0 |

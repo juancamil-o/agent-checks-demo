@@ -1,0 +1,102 @@
+# Rules catalog for the 2026 call. One rule per requirement, with a stable ID,
+# the section of the rules document it comes from, and the condition that the
+# output tests check. `params` are the values the Python replica uses to run the
+# rules as written.
+#
+# Status: draft. A draft can misread the rules document, so every observation
+# must cite the section.
+call: call-2026
+status: draft
+rules_document: rules/call-2026.md
+closing_date: "2026-09-30"
+rules:
+  - id: ELI-01
+    stage: eligibility
+    section: "2.1"
+    text: Applicants must be under 29 on the closing date.
+    condition: age_at_close <= 28
+    params: {max_age: 28}
+  - id: ELI-02
+    stage: eligibility
+    section: "2.2"
+    text: Only the Residents Registry status "resident" counts as living in the city.
+    condition: resident_status == "resident"
+    params: {resident_statuses: [resident]}
+  - id: ELI-03
+    stage: eligibility
+    section: "2.3"
+    text: Applicants need at least one test score; the highest one counts.
+    condition: best_score is not empty
+    params: {}
+  - id: ELI-04
+    stage: eligibility
+    section: "2.4"
+    text: Foreign IDs and passports need a regular migration status.
+    condition: id_type in (FID, PP) implies migration_status == "regular"
+    params: {foreign_id_types: [FID, PP], migration_statuses: [regular]}
+  - id: ELI-05
+    stage: eligibility
+    section: "2.5"
+    text: No reason other than 2.1 to 2.4 excludes an applicant.
+    condition: every exclusion reason maps to ELI-01 to ELI-04
+    params: {exclude_ids: []}
+  - id: SCO-01
+    stage: scoring
+    section: "3.1"
+    text: Test points are score / 500 * 60, rounded to whole points.
+    condition: test_points == round(best_score / 500 * 60)
+    params: {test_score_max: 500, test_points_max: 60}
+  - id: SCO-02
+    stage: scoring
+    section: "3.2"
+    text: Income points are 30, 20, 10 and 0 for groups 1 to 4, and 0 with no record.
+    condition: income_points == table[income_group]
+    params: {income_points: {1: 30, 2: 20, 3: 10, 4: 0}, no_record_points: 0}
+  - id: SCO-03
+    stage: scoring
+    section: "3.3"
+    text: Applicants in a priority district get 10 points.
+    condition: district_points == 10 if district in priority_districts else 0
+    params: {priority_districts: [East Bank, Old Mill, South Field], district_points: 10}
+  - id: SCO-04
+    stage: scoring
+    section: "3.4"
+    text: The total is the sum of test, income and district points.
+    condition: total == test_points + income_points + district_points
+    params: {}
+  - id: ORD-01
+    stage: ranking
+    section: "4.1"
+    text: One ranking, from the highest total to the lowest.
+    condition: total never goes up as rank goes down
+    params: {}
+  - id: ORD-02
+    stage: ranking
+    section: "4.2"
+    text: Ties go to the lower income group, then the earlier application, then the draw.
+    condition: within equal totals, order by income_group (no record last), application_time, draw
+    params: {tie_break: [income_group, application_time, draw]}
+  - id: ORD-03
+    stage: ranking
+    section: "4.3"
+    text: The draw uses the published seed 20260930, one number per qualified applicant in list order.
+    condition: draw == runif with seed 20260930
+    params: {seed: 20260930}
+  - id: ASG-01
+    stage: assignment
+    section: "5.1"
+    text: Seats per program are nursing 15, software 20, accounting 10 and civil 15.
+    condition: seats assigned per program <= seats in 5.1
+    params: {seats: {nursing: 15, software: 20, accounting: 10, civil: 15}}
+  - id: ASG-02
+    stage: assignment
+    section: "5.2"
+    text: Seats go in ranking order inside each program until it is full.
+    condition: nobody with a seat ranks below someone in the same program without one, while seats remain
+    params: {}
+
+# Who receives the review and the email that asks the team to decide.
+email:
+  to: [selection-team@example.org]
+  cc: [program-lead@example.org]
+  signature: Agent checks demo

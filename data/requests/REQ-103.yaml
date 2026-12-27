@@ -1,0 +1,13 @@
+# What we asked the agency for, as written in the request letter REQ-103.
+request: REQ-103
+agency: social-benefits
+sent_file: generic.csv
+records_sent: 400
+requested_fields:
+  - income_group
+  - household_size
+  - registered_since
+  - district_code
+  - benefit_status
+sent_on: 2026-09-30
+due: 2026-10-07

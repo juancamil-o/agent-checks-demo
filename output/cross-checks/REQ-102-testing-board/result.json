@@ -1,0 +1,108 @@
+{
+  "files": [
+    {
+      "name": "NTB_results.xlsx",
+      "sha256": "7bdd203b2dab32f0ddf261e5c443eaf9570b1a7e148bf0fdb514b34f098dd8cd",
+      "hash": "MISMATCH",
+      "bytes": 194104
+    }
+  ],
+  "rows": 578,
+  "people": 400,
+  "sent": 400,
+  "columns": [
+    "id_type",
+    "id_number",
+    "birth_date",
+    "sitting_date",
+    "score",
+    "match"
+  ],
+  "variable": {
+    "column": "match",
+    "values": 3,
+    "top": [
+      {
+        "value": "Y",
+        "rows": 541,
+        "share": "93.6%"
+      },
+      {
+        "value": "N",
+        "rows": 33,
+        "share": "5.7%"
+      },
+      {
+        "value": "(empty)",
+        "rows": 4,
+        "share": "0.7%"
+      }
+    ]
+  },
+  "kind": "reply",
+  "title": "REQ-102 · National Testing Board",
+  "what": "the National Testing Board's reply to request REQ-102",
+  "request": "REQ-102",
+  "agency": "National Testing Board",
+  "profile": "all_multiple",
+  "sent_file": "testing_board.csv",
+  "letter": "letter.md",
+  "run": {
+    "at": "2026-12-26 22:13 UTC-05:00",
+    "version": "1.0",
+    "fingerprint": "810defe65b0fa0e9"
+  },
+  "findings": [
+    {
+      "id": "XC-102-01",
+      "key": "hash:NTB_results.xlsx",
+      "check": "1 · Hash",
+      "level": "ALERT",
+      "text": "NTB_results.xlsx does not match the SHA-256 in the agency's manifest: it changed after the manifest was made, or it is not the file they sent."
+    },
+    {
+      "id": "",
+      "key": "count:ok",
+      "check": "2 · Records returned",
+      "level": "OK",
+      "text": "All 400 people we sent came back, in 578 rows."
+    },
+    {
+      "id": "",
+      "key": "ids:ok",
+      "check": "3 · IDs we sent",
+      "level": "OK",
+      "text": "Every ID in the reply is one we sent."
+    },
+    {
+      "id": "",
+      "key": "variable:frequency",
+      "check": "4 · Variable",
+      "level": "INFO",
+      "text": "match has 3 distinct values; the most common is Y (93.6% of rows)."
+    },
+    {
+      "id": "XC-102-02",
+      "key": "flag:empty",
+      "check": "4 · Match flag",
+      "level": "ALERT",
+      "text": "4 rows have no Y or N in match: every row must say whether the person matched.",
+      "people": 4
+    },
+    {
+      "id": "",
+      "key": "fields:ok",
+      "check": "Requested fields",
+      "level": "OK",
+      "text": "All 3 fields we asked for arrived."
+    },
+    {
+      "id": "XC-102-03",
+      "key": "identity:birth_date",
+      "check": "Agency's record",
+      "level": "REVIEW",
+      "text": "3 people have a different birth_date in the agency's record than in ours (3 with day and month swapped).",
+      "people": 3
+    }
+  ]
+}

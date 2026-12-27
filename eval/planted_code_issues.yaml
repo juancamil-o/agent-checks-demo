@@ -1,0 +1,87 @@
+# Answer key for agent 2. Every difference planted in the made-up R code in
+# selection/. The code reviewer must never see this file: .claude/settings.json
+# denies reading eval/ and tests/, and the example review in output/ ran in a
+# copy of the repo without them.
+
+# What the R code actually does, in the replica's terms. With these readings and
+# the seed logged in selection/output/run_info.csv, the replica reproduces the
+# R output exactly (tests/test_code_review.py checks it).
+code_reading:
+  max_age: 29
+  resident_statuses: [resident, pending]
+  income_points: {1: 30, 2: 20, 3: 15, 4: 0}
+  exclude_ids: [A0123, A0311]
+  tie_break: [draw]
+  seats: {nursing: 15, software: 20, accounting: 12, civil: 15}
+
+# An observation finds an issue when it cites the same script and its lines
+# overlap these, give or take 2. `effects` lists the effect categories that the
+# simulations support.
+planted:
+  - key: age-limit
+    rule: ELI-01
+    file: 01_eligibility.R
+    lines: [31, 31]
+    what: Excludes only ages over 29, so applicants aged exactly 29 qualify.
+    flip: {max_age: 28}
+    effects: [Changes who gets a seat]
+  - key: pending-residency
+    rule: ELI-02
+    file: 01_eligibility.R
+    lines: [32, 32]
+    what: Accepts the residency status «pending» as well as «resident».
+    flip: {resident_statuses: [resident]}
+    effects: [Changes who gets a seat]
+  - key: manual-exclusions
+    rule: ELI-05
+    file: 01_eligibility.R
+    lines: [36, 38]
+    what: Excludes two applicants by hand, citing an email. No rule allows it.
+    flip: {exclude_ids: []}
+    effects: [Changes who gets a seat]
+  - key: income-points
+    rule: SCO-02
+    file: 02_scoring.R
+    lines: [15, 15]
+    what: Gives income group 3 fifteen points instead of ten.
+    flip: {income_points: {1: 30, 2: 20, 3: 10, 4: 0}}
+    effects: [Changes who gets a seat]
+  - key: dead-code
+    rule: "—"
+    file: 02_scoring.R
+    lines: [26, 29]
+    what: old_score(), a formula from an earlier call, is defined and never used.
+    effects: [Clarity]
+  - key: seed
+    rule: ORD-03
+    file: 03_ranking.R
+    lines: [9, 11]
+    what: The seed is the run's date, not the published 20260930, so the draw changes every day.
+    flip: {seed: 20260930}
+    effects: [Changes who gets a seat, Reproducibility]
+  - key: tie-break
+    rule: ORD-02
+    file: 03_ranking.R
+    lines: [13, 13]
+    what: Breaks ties by the draw alone, skipping income group and application time.
+    flip: {tie_break: [income_group, application_time, draw]}
+    effects: [Changes who gets a seat]
+  - key: seats
+    rule: ASG-01
+    file: 04_assignment.R
+    lines: [6, 6]
+    what: Gives accounting 12 seats instead of 10.
+    flip: {seats: {nursing: 15, software: 20, accounting: 10, civil: 15}}
+    effects: [Changes who gets a seat]
+
+# Tests on the outputs that find cases, and how many people each one counts.
+# Every other test in catalog/call-2026.tests.py must find none.
+tests_with_cases:
+  T-ELI-01: 7
+  T-ELI-02: 13
+  T-ELI-05: 2
+  T-SCO-02: 50
+  T-ORD-02: 260
+  T-ORD-03: 330
+  T-ASG-01: 2
+  T-REP-01: 33

@@ -1,0 +1,9 @@
+# The rows behind each finding. In the real system they hold personal data and
+# never leave the case folder; here they are made up, but the rule is the same.
+**/detail/
+
+output/cross-checks/state.json
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store

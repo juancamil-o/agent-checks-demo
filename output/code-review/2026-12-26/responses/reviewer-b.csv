@@ -1,0 +1,12 @@
+id,decision,reason,priority,decided_on
+OBS-01,Finding,Applicants aged 29 must not qualify,high,2026-12-26
+OBS-02,Finding,Pending is not resident,high,2026-12-26
+OBS-03,Finding,The email is not a ground in §2.5,high,2026-12-26
+OBS-04,Finding,Points must follow §3.2,high,2026-12-26
+OBS-05,Finding,§4.2 sets the order of the tie-break,high,2026-12-26
+OBS-06,Finding,Anyone must be able to repeat the draw from §4.3,high,2026-12-26
+OBS-07,Finding,Accounting has 10 seats,high,2026-12-26
+OBS-08,Not a finding,No applicant has an empty score; nothing changes today,,2026-12-26
+OBS-09,Finding,The registry must say which record is current,medium,2026-12-26
+OBS-10,Not a finding,The district comes from the application,,2026-12-26
+OBS-11,Finding,Dead code makes the review harder,low,2026-12-26

@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "name": "MO_validation.xlsx",
+      "sha256": "2a68735e2accf8ebc35426fa61c15a2b6cd9f1219d8e949473020f4bb78b561b",
+      "hash": "OK",
+      "bytes": 29098
+    }
+  ],
+  "rows": 40,
+  "people": 40,
+  "sent": 40,
+  "columns": [
+    "ID TYPE",
+    "ID NUMBER",
+    "BIRTH DATE",
+    "MIGRATION STATUS",
+    "VALID UNTIL"
+  ],
+  "variable": {
+    "column": "MIGRATION STATUS",
+    "values": 2,
+    "top": [
+      {
+        "value": "REGULAR",
+        "rows": 38,
+        "share": "95.0%"
+      },
+      {
+        "value": "IRREGULAR",
+        "rows": 2,
+        "share": "5.0%"
+      }
+    ]
+  },
+  "kind": "reply",
+  "title": "REQ-104 · Migration Office",
+  "what": "the Migration Office's reply to request REQ-104",
+  "request": "REQ-104",
+  "agency": "Migration Office",
+  "profile": "all",
+  "sent_file": "migration_office.csv",
+  "letter": "letter.md",
+  "run": {
+    "at": "2026-12-26 22:13 UTC-05:00",
+    "version": "1.0",
+    "fingerprint": "e21c81a53d188b9e"
+  },
+  "findings": [
+    {
+      "id": "",
+      "key": "hash:ok",
+      "check": "1 · Hash",
+      "level": "OK",
+      "text": "1 of 1 data files match the agency's manifest."
+    },
+    {
+      "id": "",
+      "key": "count:ok",
+      "check": "2 · Records returned",
+      "level": "OK",
+      "text": "All 40 people we sent came back, in 40 rows."
+    },
+    {
+      "id": "",
+      "key": "ids:ok",
+      "check": "3 · IDs we sent",
+      "level": "OK",
+      "text": "Every ID in the reply is one we sent."
+    },
+    {
+      "id": "",
+      "key": "variable:frequency",
+      "check": "4 · Variable",
+      "level": "INFO",
+      "text": "MIGRATION STATUS has 2 distinct values; the most common is REGULAR (95.0% of rows)."
+    },
+    {
+      "id": "",
+      "key": "fields:ok",
+      "check": "Requested fields",
+      "level": "OK",
+      "text": "All 2 fields we asked for arrived."
+    }
+  ]
+}

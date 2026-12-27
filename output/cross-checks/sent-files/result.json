@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "file": "residents_registry.csv",
+      "rows": 400,
+      "covers": "all",
+      "hash": "OK"
+    },
+    {
+      "file": "testing_board.csv",
+      "rows": 400,
+      "covers": "all",
+      "hash": "OK"
+    },
+    {
+      "file": "generic.csv",
+      "rows": 400,
+      "covers": "all",
+      "hash": "OK"
+    },
+    {
+      "file": "migration_office.csv",
+      "rows": 40,
+      "covers": "foreign",
+      "hash": "OK"
+    }
+  ],
+  "kind": "sent",
+  "title": "Files we sent",
+  "what": "the files we sent to the agencies, against the applicant list",
+  "run": {
+    "at": "2026-12-26 22:13 UTC-05:00",
+    "version": "1.0",
+    "fingerprint": "240118b6097a8ade"
+  },
+  "findings": [
+    {
+      "id": "XC-SENT-01",
+      "key": "sent:testing_board.csv:ids",
+      "check": "Files we sent",
+      "level": "ALERT",
+      "text": "testing_board.csv: 1 ID not in the applicant list, and 1 applicant missing. 1 of the stray IDs is 1 or 2 characters away from a missing applicant: probably a typing slip in our file.",
+      "people": 2
+    }
+  ]
+}

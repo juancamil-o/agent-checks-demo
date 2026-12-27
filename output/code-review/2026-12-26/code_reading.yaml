@@ -1,0 +1,8 @@
+# Values where the R code does something other than the catalog's params.
+max_age: 29                                   # 01_eligibility.R:31
+resident_statuses: [resident, pending]        # 01_eligibility.R:32
+exclude_ids: [A0123, A0311]                   # 01_eligibility.R:37-38
+income_points: {1: 30, 2: 20, 3: 15, 4: 0}    # 02_scoring.R:15
+tie_break: [draw]                             # 03_ranking.R:13
+seed: 20813                                   # 03_ranking.R:9, value from output/run_info.csv
+seats: {nursing: 15, software: 20, accounting: 12, civil: 15}   # 04_assignment.R:6

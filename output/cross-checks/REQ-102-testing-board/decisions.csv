@@ -1,0 +1,4 @@
+﻿alert_id,level,check,finding,people,decision,reason,decided_by,decided_on
+XC-102-01,ALERT,1 · Hash,"NTB_results.xlsx does not match the SHA-256 in the agency's manifest: it changed after the manifest was made, or it is not the file they sent.",,,,,
+XC-102-02,ALERT,4 · Match flag,4 rows have no Y or N in match: every row must say whether the person matched.,4,,,,
+XC-102-03,REVIEW,Agency's record,3 people have a different birth_date in the agency's record than in ours (3 with day and month swapped).,3,,,,

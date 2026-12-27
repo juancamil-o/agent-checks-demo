@@ -1,0 +1,5 @@
+- Nothing needs a decision: the hash matches, all 40 people came back in 40 rows, every ID is one we sent and both requested fields arrived.
+- Normal for this agency: we send it only foreign IDs and passports, so 40 records is the expected size.
+- 38 rows are REGULAR and 2 IRREGULAR. Under rule 2.4 an irregular status does not qualify; this is the office's answer, not a fault in the file.
+- The letter says the information is confidential and may only be used for this call, so you could check that the draft email's recipients are allowed to receive the report.
+- Suggestion: the reply could be accepted.

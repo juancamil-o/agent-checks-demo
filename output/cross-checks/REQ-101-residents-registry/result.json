@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "name": "RR_reply_2026-10-03.csv",
+      "sha256": "debf100732597b2a26625df1427b7bbee9da0c7e41db5712b0db43d3b572e016",
+      "hash": "OK",
+      "bytes": 13978
+    }
+  ],
+  "rows": 399,
+  "people": 398,
+  "sent": 400,
+  "columns": [
+    "ID_TYPE",
+    "ID_NUMBER",
+    "BIRTH_DATE",
+    "STATUS"
+  ],
+  "variable": {
+    "column": "STATUS",
+    "values": 4,
+    "top": [
+      {
+        "value": "RESIDENT",
+        "rows": 349,
+        "share": "87.5%"
+      },
+      {
+        "value": "NON-RESIDENT",
+        "rows": 23,
+        "share": "5.8%"
+      },
+      {
+        "value": "PENDING",
+        "rows": 14,
+        "share": "3.5%"
+      },
+      {
+        "value": "NOT FOUND",
+        "rows": 13,
+        "share": "3.3%"
+      }
+    ]
+  },
+  "kind": "reply",
+  "title": "REQ-101 · Residents Registry",
+  "what": "the Residents Registry's reply to request REQ-101",
+  "request": "REQ-101",
+  "agency": "Residents Registry",
+  "profile": "all",
+  "sent_file": "residents_registry.csv",
+  "letter": "letter.md",
+  "run": {
+    "at": "2026-12-26 22:13 UTC-05:00",
+    "version": "1.0",
+    "fingerprint": "7d54dc836d94d635"
+  },
+  "findings": [
+    {
+      "id": "",
+      "key": "hash:ok",
+      "check": "1 · Hash",
+      "level": "OK",
+      "text": "1 of 1 data files match the agency's manifest."
+    },
+    {
+      "id": "XC-101-01",
+      "key": "count:missing",
+      "check": "2 · Records returned",
+      "level": "ALERT",
+      "text": "2 of the 400 people we sent did not come back.",
+      "people": 2
+    },
+    {
+      "id": "",
+      "key": "ids:ok",
+      "check": "3 · IDs we sent",
+      "level": "OK",
+      "text": "Every ID in the reply is one we sent."
+    },
+    {
+      "id": "",
+      "key": "variable:frequency",
+      "check": "4 · Variable",
+      "level": "INFO",
+      "text": "STATUS has 4 distinct values; the most common is RESIDENT (87.5% of rows)."
+    },
+    {
+      "id": "",
+      "key": "fields:ok",
+      "check": "Requested fields",
+      "level": "OK",
+      "text": "All 1 fields we asked for arrived."
+    },
+    {
+      "id": "XC-101-02",
+      "key": "duplicates",
+      "check": "Repeated IDs",
+      "level": "REVIEW",
+      "text": "1 person appears more than once (1 extra row).",
+      "people": 1
+    }
+  ]
+}

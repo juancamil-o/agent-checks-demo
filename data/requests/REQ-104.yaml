@@ -1,0 +1,10 @@
+# What we asked the agency for, as written in the request letter REQ-104.
+request: REQ-104
+agency: migration-office
+sent_file: migration_office.csv
+records_sent: 40
+requested_fields:
+  - migration_status
+  - valid_until
+sent_on: 2026-09-30
+due: 2026-10-07

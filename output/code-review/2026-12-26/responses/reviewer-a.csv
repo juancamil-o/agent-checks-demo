@@ -1,0 +1,12 @@
+id,decision,reason,priority,decided_on
+OBS-01,Finding,§2.1 says under 29,high,2026-12-26
+OBS-02,Finding,Only «resident» counts in §2.2,high,2026-12-26
+OBS-03,Finding,No section of the rules supports the exclusion,high,2026-12-26
+OBS-04,Finding,Group 3 gets 10 points in §3.2,high,2026-12-26
+OBS-05,Finding,The tie-break order is part of §4.2,high,2026-12-26
+OBS-06,Finding,The draw must use the published seed,high,2026-12-26
+OBS-07,Finding,The call has 60 seats,high,2026-12-26
+OBS-08,Finding,Fix it before the next call,low,2026-12-26
+OBS-09,Finding,We need a rule for repeated records,medium,2026-12-26
+OBS-10,Not a finding,The application form is the call's source for districts,,2026-12-26
+OBS-11,Finding,Remove it before the code is published,low,2026-12-26

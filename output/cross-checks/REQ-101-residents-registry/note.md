@@ -1,0 +1,5 @@
+- Normal and could be ignored: the hash matches, every ID is one we sent, STATUS arrived with the four values the letter defines, and most rows are RESIDENT (87.5%).
+- XC-101-01 needs a decision: the letter says all 400 records are returned, but 2 people did not come back. Only "resident" counts (rule 2.2), so these two could be left out without the registry ever having answered about them.
+- XC-101-02 needs a look: 1 person has an extra row. If the two rows carry different statuses, the one the selection code picks could decide whether that person qualifies.
+- Not an alert: 14 rows are PENDING and 13 NOT FOUND. Neither counts as resident under rule 2.2, so you could confirm with the team how PENDING cases are meant to be handled.
+- Suggestion: ask the registry to send the file again with all 400 people and one row each, rather than accept it as it is.

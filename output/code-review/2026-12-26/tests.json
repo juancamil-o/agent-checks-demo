@@ -1,0 +1,263 @@
+[
+  {
+    "id": "T-ELI-01",
+    "rule": "ELI-01",
+    "title": "Qualified applicants over the age limit on the closing date",
+    "status": "Has cases",
+    "people": 7,
+    "table": [
+      {
+        "age on the closing date": 29,
+        "qualified": 7
+      }
+    ],
+    "note": "The catalog allows ages up to 28 on 2026-09-30."
+  },
+  {
+    "id": "T-ELI-02",
+    "rule": "ELI-02",
+    "title": "Qualified applicants whose residency status is not «resident»",
+    "status": "Has cases",
+    "people": 13,
+    "table": [
+      {
+        "residency status": "pending",
+        "qualified": 13
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "T-ELI-03",
+    "rule": "ELI-03",
+    "title": "Qualified applicants without a test score, or whose score is not their best",
+    "status": "No cases",
+    "people": 0,
+    "table": {
+      "qualified without a score": 0,
+      "score is not their best": 0
+    },
+    "note": ""
+  },
+  {
+    "id": "T-ELI-04",
+    "rule": "ELI-04",
+    "title": "Qualified foreign IDs and passports without a regular migration status",
+    "status": "No cases",
+    "people": 0,
+    "table": {
+      "qualified foreign IDs and passports": 28,
+      "without a regular status": 0
+    },
+    "note": ""
+  },
+  {
+    "id": "T-ELI-05",
+    "rule": "ELI-05",
+    "title": "Applicants excluded for a reason that no rule in 2.1 to 2.4 gives",
+    "status": "Has cases",
+    "people": 2,
+    "table": [
+      {
+        "reason in the output": "residency",
+        "rule": "ELI-02",
+        "applicants": 36
+      },
+      {
+        "reason in the output": "no test score",
+        "rule": "ELI-03",
+        "applicants": 27
+      },
+      {
+        "reason in the output": "age",
+        "rule": "ELI-01",
+        "applicants": 4
+      },
+      {
+        "reason in the output": "manual",
+        "rule": "none",
+        "applicants": 2
+      },
+      {
+        "reason in the output": "migration status",
+        "rule": "ELI-04",
+        "applicants": 1
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "T-SCO-01",
+    "rule": "SCO-01",
+    "title": "Test points different from score / 500 × 60, rounded",
+    "status": "No cases",
+    "people": 0,
+    "table": {
+      "qualified": 330,
+      "different": 0
+    },
+    "note": ""
+  },
+  {
+    "id": "T-SCO-02",
+    "rule": "SCO-02",
+    "title": "Income points different from the table in 3.2",
+    "status": "Has cases",
+    "people": 50,
+    "table": [
+      {
+        "income group": "no record",
+        "points in 3.2": 0,
+        "points in the output": "0",
+        "qualified": 139
+      },
+      {
+        "income group": 1,
+        "points in 3.2": 30,
+        "points in the output": "30",
+        "qualified": 50
+      },
+      {
+        "income group": 2,
+        "points in 3.2": 20,
+        "points in the output": "20",
+        "qualified": 64
+      },
+      {
+        "income group": 3,
+        "points in 3.2": 10,
+        "points in the output": "15",
+        "qualified": 50
+      },
+      {
+        "income group": 4,
+        "points in 3.2": 0,
+        "points in the output": "0",
+        "qualified": 27
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "T-SCO-03",
+    "rule": "SCO-03",
+    "title": "District points different from 3.3",
+    "status": "No cases",
+    "people": 0,
+    "table": {
+      "qualified": 330,
+      "different": 0
+    },
+    "note": ""
+  },
+  {
+    "id": "T-SCO-04",
+    "rule": "SCO-04",
+    "title": "Totals different from the sum of their three parts",
+    "status": "No cases",
+    "people": 0,
+    "table": {
+      "qualified": 330,
+      "different": 0
+    },
+    "note": ""
+  },
+  {
+    "id": "T-ORD-01",
+    "rule": "ORD-01",
+    "title": "Places where the total goes up as the rank goes down",
+    "status": "No cases",
+    "people": 0,
+    "table": {
+      "ranked": 330,
+      "places where the total goes up": 0
+    },
+    "note": ""
+  },
+  {
+    "id": "T-ORD-02",
+    "rule": "ORD-02",
+    "title": "Tied applicants in another order than 4.2 gives",
+    "status": "Has cases",
+    "people": 260,
+    "table": {
+      "applicants in a tie": 323,
+      "groups of tied totals": 56,
+      "groups in another order": 53,
+      "applicants in another place": 260
+    },
+    "note": "Uses the output's own draw as the last key, so it only looks at the order of the keys."
+  },
+  {
+    "id": "T-ORD-03",
+    "rule": "ORD-03",
+    "title": "Draw numbers that do not come from the published seed",
+    "status": "Has cases",
+    "people": 330,
+    "table": {
+      "qualified applicants": 330,
+      "seed in 4.3": 20260930,
+      "seed logged by the run": 20813,
+      "run date logged": "2026-12-26",
+      "draws equal to the published seed's": 0,
+      "draws equal to the logged seed's": 330
+    },
+    "note": "The draw is repeated in Python with R's own generator (checks/review/rrandom.py), so this needs no R."
+  },
+  {
+    "id": "T-ASG-01",
+    "rule": "ASG-01",
+    "title": "Seats assigned beyond the seats in 5.1",
+    "status": "Has cases",
+    "people": 2,
+    "table": [
+      {
+        "program": "nursing",
+        "seats in 5.1": 15,
+        "seats assigned": 15
+      },
+      {
+        "program": "software",
+        "seats in 5.1": 20,
+        "seats assigned": 20
+      },
+      {
+        "program": "accounting",
+        "seats in 5.1": 10,
+        "seats assigned": 12
+      },
+      {
+        "program": "civil",
+        "seats in 5.1": 15,
+        "seats assigned": 15
+      }
+    ],
+    "note": "The people counted are the lowest ranked with a seat in each program over its limit."
+  },
+  {
+    "id": "T-ASG-02",
+    "rule": "ASG-02",
+    "title": "Applicants without a seat while someone ranked below them in their program got one",
+    "status": "No cases",
+    "people": 0,
+    "table": {
+      "qualified": 330,
+      "skipped": 0
+    },
+    "note": ""
+  },
+  {
+    "id": "T-REP-01",
+    "rule": "—",
+    "title": "Who changes if the rules run exactly as the catalog writes them",
+    "status": "Has cases",
+    "people": 33,
+    "table": {
+      "would qualify only under the catalog": 2,
+      "qualify only in the R output": 20,
+      "would get a seat only under the catalog": 7,
+      "have a seat only in the R output": 9
+    },
+    "note": "The replica (checks/review/replica.py) runs the catalog in Python. This test says how much changes, not why: the code reading and the simulations do."
+  }
+]
